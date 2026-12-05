@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monitor Codex</title>
+<style>
+body{font:17px system-ui;background:#111827;color:#e5e7eb;max-width:760px;margin:48px auto;padding:20px}h1{font-size:30px}section{background:#1f2937;padding:20px;border-radius:12px;margin:16px 0}strong{font-size:28px;display:block;margin:8px 0}small{color:#aebdce}progress{width:100%;height:22px;accent-color:#6ee7b7}#status{color:#6ee7b7}
+</style>
+<h1>Monitor de uso do Codex</h1><p id="status">Aguardando consulta…</p>
+<section><span id="p-label">Limite principal</span><strong id="p-value">—</strong><progress id="p-bar" max="100" value="0"></progress><small id="p-reset"></small></section>
+<section><span id="s-label">Limite secundário</span><strong id="s-value">—</strong><progress id="s-bar" max="100" value="0"></progress><small id="s-reset"></small></section>
+<section>Tokens hoje <small>(data do serviço, comparada a São Paulo)</small><strong id="tokens">—</strong><small id="total"></small></section>
+<p><small>Uso de tokens e percentual dos limites são métricas diferentes. Valores ausentes aparecem como indisponíveis.</small></p>
+<script>
+const el=id=>document.getElementById(id);
+function renderWindow(d,prefix,key){
+ const value=d[prefix+'_used_pct'], minutes=d[prefix+'_window_min'], reset=d[prefix+'_resets_at'];
+ el(key+'-label').textContent=(key==='p'?'Limite principal':'Limite secundário')+(minutes?' · '+(minutes>=1440?minutes/1440+' dias':minutes>=60?minutes/60+' h':minutes+' min'):'');
+ el(key+'-value').textContent=value===null?'Indisponível':value+'% usado';
+ el(key+'-bar').hidden=value===null;el(key+'-bar').value=value??0;
+ el(key+'-reset').textContent=reset?'Renova em '+new Date(reset*1000).toLocaleString('pt-BR'):'';
+}
+async function update(){try{const r=await fetch('/metrics',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();
+ el('status').textContent=({ok:'Conectado ao Codex',starting:'Consultando Codex…',stale:'Dados desatualizados',unavailable:'Consulta indisponível. Confira o login do Codex.'}[d.status]||d.status)+(d.age_seconds===null?'':' · última consulta há '+d.age_seconds+' s');
+ renderWindow(d,'primary','p');renderWindow(d,'secondary','s');
+ el('tokens').textContent=d.today_tokens===null?'Indisponível':d.today_tokens.toLocaleString('pt-BR');
+ el('total').textContent=d.lifetime_tokens===null?'':'Total informado pelo serviço: '+d.lifetime_tokens.toLocaleString('pt-BR');
+}catch{el('status').textContent='Servidor local sem resposta';}}
+update();setInterval(update,5000);
+</script></html>

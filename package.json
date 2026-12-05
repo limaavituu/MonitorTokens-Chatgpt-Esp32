@@ -1,0 +1,14 @@
+{
+  "name": "monitor-codex-esp32",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monitor local do saldo de uso do Codex em um OLED com ESP32",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node bridge/server.mjs",
+    "test": "node --test bridge/metrics.test.mjs",
+    "check": "node --check bridge/server.mjs && node --check bridge/codex-client.mjs && node --check bridge/metrics.mjs"
+  }
+}

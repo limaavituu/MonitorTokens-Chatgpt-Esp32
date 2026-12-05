@@ -1,0 +1,25 @@
+# Configuracoes locais: nunca publicar rede, senha ou IP pessoal.
+**/secrets.h
+**/monitor_config.h
+.env
+.env.*
+!.env.example
+
+# Bibliotecas baixadas e firmware compilado.
+.arduino/
+.build/
+build/
+node_modules/
+*.bin
+*.elf
+*.map
+*.log
+
+# Ferramentas e arquivos locais.
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,18 @@
+Monitor de uso do Codex com ESP32
+
+O codigo original deste repositorio e distribuido sob a licenca MIT, em LICENSE.
+
+OpenAI, ChatGPT, Codex e a logo representada em
+MonitorTokensESP32/chatgpt_logo.h e nas previas sao nomes/elementos de terceiros.
+Este projeto nao concede direitos sobre essas marcas ou sobre a logo.
+Seu uso esta sujeito aos termos dos titulares:
+https://openai.com/brand/
+
+O bitmap foi convertido da referencia visual utilizada no desenvolvimento.
+Nao constitui uma identidade visual original licenciada por este projeto.
+
+Projeto independente, sem afiliacao, patrocinio ou endosso da OpenAI.
+
+Bibliotecas e ferramentas instaladas separadamente conservam suas licencas.
+As bibliotecas Arduino, o Codex CLI, o Node.js e o Pillow nao estao incluidos
+como codigo-fonte ou binarios nesta copia.
