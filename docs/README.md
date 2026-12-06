@@ -8,9 +8,9 @@ Para montar o projeto, siga esta ordem:
 
 Outros guias:
 
+- [Aplicativo Windows: executável, controles e início automático](APLICATIVO_WINDOWS.md).
 - [Solução de problemas](SOLUCAO_DE_PROBLEMAS.md).
 - [Licença e créditos](LICENCA_E_CREDITOS.md).
-- [Preparação e publicação manual no GitHub](PUBLICACAO.md).
 
 ## Fotos do protótipo
 

@@ -6,6 +6,7 @@ O ESP32 atua como cliente da rede local. Ele não abre uma conexão com a conta 
 
 | Parte | Arquivos | Responsabilidade |
 | --- | --- | --- |
+| Aplicativo Windows | MonitorTokens.exe e desktop/MonitorTokens.cs | Controlar o servidor, manter o ícone e oferecer início ao entrar no Windows |
 | Cliente do Codex | bridge/codex-client.mjs | Iniciar App Server, enviar consultas e receber respostas por stdio |
 | Normalização | bridge/metrics.mjs | Validar os números e escolher os dados do limite Codex |
 | Servidor local | bridge/server.mjs | Atualizar o cache e servir painel/JSON |
@@ -14,6 +15,8 @@ O ESP32 atua como cliente da rede local. Ele não abre uma conexão com a conta 
 | Identidade visual | MonitorTokensESP32/chatgpt_logo.h | Bitmap monocromático de 33 × 27 pixels |
 
 ## Fluxo de uma leitura
+
+No Windows, `MonitorTokens.exe` inicia o programa Node pelo iniciador em segundo plano e acompanha seu estado. Fechar a janela pelo X mantém o aplicativo na área de notificação. A opção de início automático vale após entrar no usuário do Windows. Veja [APLICATIVO_WINDOWS.md](APLICATIVO_WINDOWS.md).
 
 1. O programa Node inicia `codex app-server --listen stdio://` como subprocesso local.
 2. Faz a inicialização do protocolo e consulta `account/rateLimits/read`.

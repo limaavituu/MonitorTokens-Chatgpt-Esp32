@@ -1,5 +1,15 @@
 # Solução de problemas
 
+## Após ligar o PC ou reconectar o ESP32 aparece “sem dados”
+
+Abra `MonitorTokens.exe` e confira se informa conexão com o Codex. Retirar o cabo USB reinicia a placa, mas o servidor do computador precisa continuar ativo para ela receber dados novamente. Após o Wi-Fi conectar, a placa tenta buscar dados a cada 5 segundos.
+
+Para não precisar iniciar o servidor manualmente a cada login, marque **Iniciar automaticamente ao entrar no Windows** no aplicativo. Fechar a janela pelo X mantém o monitor perto do relógio. Escolher **Sair e parar servidor**, desligar o PC ou encerrar o processo interrompe o fornecimento dos dados.
+
+Se estiver usando a alternativa PowerShell, mantenha o terminal aberto e execute novamente após ligar o PC. O erro de arquivo inexistente ao executar em `C:\Windows\System32` normalmente significa que você está na pasta errada: execute na pasta do projeto ou use o caminho completo do arquivo entre aspas, sem barra ao final.
+
+O aplicativo e a opção de início automático estão detalhados em [APLICATIVO_WINDOWS.md](APLICATIVO_WINDOWS.md).
+
 ## O ESP32 não conecta ao Wi-Fi
 
 Confirme `secrets.h`, respeitando letras maiúsculas, espaços e a senha. O ESP32-WROOM-32 usa rede de 2,4 GHz. Abra o Monitor Serial em 115200 baud e aguarde as tentativas. Se o exemplo ainda estiver com `SEU_WIFI`, a tela indica `config WiFi`.
@@ -55,4 +65,4 @@ Confira se a pasta existente contém os arquivos e se uma instalação em pasta 
 
 ## Porta 8765 em uso
 
-Feche a outra instância do monitor ou configure `MONITOR_PORT` para outra porta e atualize a URL no firmware. O projeto não inicia um serviço automaticamente; uma instância manual pode já estar aberta em outro terminal.
+Feche a outra instância do monitor ou configure `MONITOR_PORT` para outra porta e atualize a URL no firmware. O aplicativo reconhece um servidor já ativo e só oferece Parar para o servidor que ele próprio iniciou. Uma instância manual pode estar aberta em outro terminal. O início ao entrar no Windows é opcional no aplicativo; ele não é instalado como serviço.

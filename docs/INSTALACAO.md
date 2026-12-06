@@ -17,7 +17,11 @@ codex login status
 
 Escolha o login com ChatGPT e use uma conta com acesso compatível ao Codex. Esta integração consulta o App Server; não pede a senha da conta nem uma chave de API no código. As métricas disponíveis dependem da versão do Codex e do serviço.
 
-Abra o PowerShell na raiz deste projeto e execute:
+No Windows, abra `MonitorTokens.exe` com dois cliques. Ele inicia e acompanha o servidor. Mantenha o EXE, `Iniciar-Monitor.ps1` e a pasta `bridge` juntos, conforme o [guia do aplicativo](APLICATIVO_WINDOWS.md). É necessário .NET Framework 4.8 no Windows, além do Codex e do runtime Node.
+
+Para iniciar ao entrar na sua conta Windows, marque **Iniciar automaticamente ao entrar no Windows** na janela do aplicativo. Fechar a janela mantém o servidor na área de notificação; para encerrar, use **Sair e parar servidor** no menu do ícone.
+
+Se preferir o modo manual, abra o PowerShell na raiz deste projeto e execute:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Iniciar-Monitor.ps1
@@ -31,7 +35,7 @@ node .\bridge\server.mjs
 
 Em outros sistemas, a execução direta também pode funcionar se o Codex CLI oferecer o mesmo protocolo. Os iniciadores PowerShell foram preparados para Windows; outros sistemas não foram verificados.
 
-Abra `http://localhost:8765` e confira os dados. O terminal mostrará possíveis endereços de rede para o ESP32. Escolha o endereço da interface ligada ao mesmo roteador, evitando VPNs ou adaptadores virtuais.
+Abra `http://localhost:8765` ou clique em **Abrir painel** e confira os dados. A área de mensagens do aplicativo (ou o terminal no modo manual) mostrará possíveis endereços de rede para o ESP32. Escolha o endereço da interface ligada ao mesmo roteador, evitando VPNs ou adaptadores virtuais.
 
 Se o Windows pedir autorização de rede, permita acesso na rede privada utilizada pelo ESP32. Para diagnóstico do firewall, veja [solução de problemas](SOLUCAO_DE_PROBLEMAS.md).
 
@@ -85,4 +89,12 @@ Crie os dois arquivos locais antes. O script baixa as bibliotecas em `.arduino/l
 
 O iniciador PowerShell define `CODEX_BIN` automaticamente. Para um caminho personalizado, defina a variável e execute diretamente o programa Node. Se usar `127.0.0.1` como host, somente o computador conseguirá acessar o painel; o ESP32 precisa de um endereço acessível pela rede local.
 
-Ctrl+C encerra o servidor. Ele não é instalado como serviço e não inicia automaticamente com o Windows.
+No modo manual, Ctrl+C ou fechar o terminal encerra o servidor; é necessário iniciá-lo novamente após reiniciar o PC. Execute o comando na pasta do projeto ou use o caminho completo de `Iniciar-Monitor.ps1` entre aspas. Não acrescente uma barra depois do nome `.ps1`.
+
+No aplicativo, a inicialização com o Windows é opcional e configurada pela caixa de seleção da janela. Ele inicia ao entrar no usuário, não antes do login, e não é instalado como serviço.
+
+## Migrar para o executável
+
+Quem já está com o monitor funcionando só precisa encerrar a instância manual anterior e abrir `MonitorTokens.exe`. O aplicativo também reconhece um servidor já ativo, mas só permite parar os processos que ele próprio iniciou.
+
+Não é necessário regravar o firmware para essa mudança. A URL da placa permanece a mesma enquanto o IP e a porta do computador forem os mesmos. O executável não altera Wi-Fi ou configurações do ESP32.

@@ -53,11 +53,7 @@ Uma protoboard e um suporte ou gabinete são opcionais. Veja [componentes e liga
 
 1. Instale Node.js 22 ou superior, Codex CLI e Arduino IDE com o pacote ESP32.
 2. Execute `codex login` e conecte uma conta ChatGPT com acesso compatível ao Codex.
-3. Abra o PowerShell na pasta do projeto e execute:
-
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\Iniciar-Monitor.ps1
-   ```
+3. No Windows, abra **MonitorTokens.exe** com dois cliques. Ele inicia o servidor sem precisar digitar comandos. Mantenha o executável junto de `Iniciar-Monitor.ps1` e da pasta `bridge`.
 
 4. Abra `http://localhost:8765` para conferir o painel. Anote o endereço de rede mostrado pelo programa.
 5. Prepare os arquivos locais do firmware:
@@ -72,6 +68,24 @@ Uma protoboard e um suporte ou gabinete são opcionais. Veja [componentes e liga
 
 O computador precisa permanecer ligado com o programa em execução. Para o roteiro completo e as ligações, consulte [instalação](docs/INSTALACAO.md).
 
+## Aplicativo Windows: iniciar sem comandos
+
+O [MonitorTokens.exe](MonitorTokens.exe) reúne os controles **Iniciar**, **Parar**, **Abrir painel** e **Minimizar**. Ao abrir o aplicativo, o servidor é iniciado automaticamente. Fechar a janela pelo X mantém o aplicativo funcionando na área de notificação, perto do relógio. Para sair completamente, clique com o botão direito no ícone e escolha **Sair e parar servidor**.
+
+Para iniciar sem intervenção após ligar o PC, marque **Iniciar automaticamente ao entrar no Windows**. A opção é inicialmente desativada e vale para o usuário atual, após o login. Se mover a pasta, reconfigure essa opção a partir do novo local.
+
+O aplicativo usa o Codex conectado com ChatGPT e Node.js 22 ou superior, ou o runtime Node incluído no Codex. Esses programas não são embutidos no EXE. Veja o [guia do aplicativo Windows](docs/APLICATIVO_WINDOWS.md), incluindo requisitos e recompilação.
+
+**Quem já usa o firmware atual não precisa regravar o ESP32 para utilizar o executável.** A mudança é somente no computador. Caso o IP ou a porta do servidor mudem, a configuração da placa precisa ser ajustada.
+
+Como alternativa ao aplicativo, ainda é possível iniciar pelo PowerShell, aberto na raiz do projeto:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Iniciar-Monitor.ps1
+```
+
+Nesse modo manual, mantenha o terminal aberto e execute novamente após reiniciar o computador. Se estiver em outra pasta, informe o caminho completo do arquivo entre aspas, sem acrescentar uma barra ao final.
+
 ## Documentação
 
 | Guia | Conteúdo |
@@ -80,9 +94,9 @@ O computador precisa permanecer ligado com o programa em execução. Para o rote
 | [Funcionamento](docs/FUNCIONAMENTO.md) | Arquitetura, cálculo da barra, tempo e métricas |
 | [Componentes](docs/COMPONENTES.md) | Lista de materiais, ligações e versões utilizadas |
 | [Instalação](docs/INSTALACAO.md) | Configuração do computador e gravação do ESP32 |
+| [Aplicativo Windows](docs/APLICATIVO_WINDOWS.md) | Executável, área de notificação e inicialização automática |
 | [Solução de problemas](docs/SOLUCAO_DE_PROBLEMAS.md) | Wi-Fi, firewall, bibliotecas e dados indisponíveis |
 | [Licença e créditos](docs/LICENCA_E_CREDITOS.md) | Uso livre do código, dependências e marcas |
-| [Publicação manual](docs/PUBLICACAO.md) | Revisão da cópia e envio manual ao GitHub |
 
 ## Estrutura
 
@@ -92,6 +106,9 @@ O computador precisa permanecer ligado com o programa em execução. Para o rote
 ├── bridge/                  # Consulta ao Codex, servidor HTTP e painel
 ├── docs/                    # Guias e prévias da tela
 ├── tools/                   # Renderização opcional da prévia
+├── desktop/                 # Código-fonte da interface Windows e manifesto
+├── MonitorTokens.exe        # Aplicativo Windows para controlar o servidor
+├── Compilar-Aplicativo.ps1  # Gera novamente o executável
 ├── Iniciar-Monitor.ps1       # Iniciador para Windows
 ├── Compilar-Firmware.ps1     # Compilação com bibliotecas isoladas
 ├── package.json             # Comandos opcionais npm, sem dependências externas
